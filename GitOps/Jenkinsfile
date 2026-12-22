@@ -1,7 +1,7 @@
 @Library('Shared') _           
 pipeline {
     agent any
-    // this CD pipeline only upadetes the tags which is then picked by agro and deployed 
+    // this CD pipeline only upadetes the tags which it gets from CI pipeline and then the new tag is picked by agro and deployed 
     parameters {
         string(name: 'FRONTEND_DOCKER_TAG', defaultValue: '', description: 'Frontend Docker tag of the image built by the CI job')
         string(name: 'BACKEND_DOCKER_TAG', defaultValue: '', description: 'Backend Docker tag of the image built by the CI job')
