@@ -7,13 +7,13 @@ pipeline {
     }
     
     parameters {
-        string(name: 'FRONTEND_DOCKER_TAG', defaultValue: '', description: 'Setting docker image for latest push')
-        string(name: 'BACKEND_DOCKER_TAG', defaultValue: '', description: 'Setting docker image for latest push')
+        string(name: 'FRONTEND_DOCKER_TAG', defaultValue: '', description: 'Parameter (docker image tag) to be given at build stage i.e. Parameterized Build')
+        string(name: 'BACKEND_DOCKER_TAG', defaultValue: '', description: 'Parameter (docker image tag) to be given at build stage i.e. Parameterized Build')
     }
     
     stages {
         stage("Validate Parameters") {
-            steps {
+            steps {                                              
                 script {
                     if (params.FRONTEND_DOCKER_TAG == '' || params.BACKEND_DOCKER_TAG == '') {
                         error("FRONTEND_DOCKER_TAG and BACKEND_DOCKER_TAG must be provided.")
@@ -32,7 +32,7 @@ pipeline {
         stage('Git: Code Checkout') {
             steps {
                 script{
-                    code_checkout("https://github.com/LondheShubham153/Wanderlust-Mega-Project.git","main")
+                    code_checkout("https://github.com/BaleNikhil01/Project-Jenkins-Wanderlust.git","main")
                 }
             }
         }
