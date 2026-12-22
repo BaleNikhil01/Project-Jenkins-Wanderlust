@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: trainwithshubham/wanderlust-frontend-beta:v3.3
+          image: nikhilb619/wanderlust-frontend-beta:v3.3
           ports:
             - containerPort: 5173
 ---
