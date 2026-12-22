@@ -146,7 +146,8 @@ sudo apt-get install jenkins -y
                        --node-volume-size=29 \
                        --ssh-access \
                        --ssh-public-key=eks-nodegroup-key 
-  ```
+ ```
+> Using "ssh-public-key=eks-nodegroup-key" we can ssh into the eks node (make sure it is already created in the aws console)
 > [!Note]
 >  Make sure the ssh-public-key "eks-nodegroup-key is available in your aws account"
 #
