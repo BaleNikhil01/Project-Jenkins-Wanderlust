@@ -1,34 +1,30 @@
-resource "aws_key_pair" "deployer" {
-  key_name   = "terra-automate-key"
-  public_key = file("/Users/shubham/Documents/work/TrainWithShubham/terra-practice/terra-key.pub")
+resource "aws_key_pair" "ssh" {
+  key_name   = "terra-key"
+  public_key = file(pathexpand("~/.ssh/terra-key.pub"))
 }
 
 resource "aws_default_vpc" "default" {
 
 }
 
-resource "aws_security_group" "allow_user_to_connect" {
-  name        = "allow TLS"
-  description = "Allow user to connect"
-  vpc_id      = aws_default_vpc.default.id
+resource "aws_default_subnet" "default" {
+  availability_zone = "ap-south-1c"
+}
+
+resource "aws_security_group" "default" {
+  name   = "my_security"
+  vpc_id = aws_default_vpc.default.id
+
   ingress {
-    description = "port 22 allow"
+    description = "allows ssh"
+    protocol    = "tcp"
     from_port   = 22
     to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  egress {
-    description = " allow all outgoing traffic "
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
   }
 
   ingress {
-    description = "port 80 allow"
+    description = "allows http trafiic"
     from_port   = 80
     to_port     = 80
     protocol    = "tcp"
@@ -36,28 +32,69 @@ resource "aws_security_group" "allow_user_to_connect" {
   }
 
   ingress {
-    description = "port 443 allow"
+    description = "allows https trafiic"
     from_port   = 443
     to_port     = 443
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
 
+  ingress {
+    description = "allows SMTP trafiic"
+    from_port   = 25
+    to_port     = 25
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+
+  ingress {
+    description = "allows SMTPS trafiic  SMTPS - SMTP through apps"
+    from_port   = 465
+    to_port     = 465
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  ingress {
+    description = "allows node port trafiic"
+    from_port   = 30000
+    to_port     = 32767
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  ingress {
+    description = "opens redis 6379 jenkins 8080  k8s 6443  ports"
+    from_port   = 3000
+    to_port     = 10000
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+  egress {
+    description = "allow all outgoing traffic"
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
   tags = {
-    Name = "mysecurity"
+    Name = "my_security"
   }
 }
 
-resource "aws_instance" "testinstance" {
-  ami             = var.ami_id
-  instance_type   = var.instance_type
-  key_name        = aws_key_pair.deployer.key_name
-  security_groups = [aws_security_group.allow_user_to_connect.name]
+resource "aws_instance" "test_instance" {
+  ami                    = var.ami_id
+  instance_type          = var.instance_type
+  key_name               = aws_key_pair.ssh.key_name
+  vpc_security_group_ids = [aws_security_group.default.id]
+  subnet_id = aws_default_subnet.default.id
   tags = {
-    Name = "Automate"
+    Name = "Jenkins_Wanderlust_Master"
   }
   root_block_device {
-    volume_size = 30 
+    volume_size = 30
     volume_type = "gp3"
   }
 }
