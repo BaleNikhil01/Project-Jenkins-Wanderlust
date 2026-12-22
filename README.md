@@ -214,6 +214,12 @@ docker run -itd --name SonarQube-Server -p 9000:9000 sonarqube:lts-community
 curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin
 trivy --version
 ```
+## Jenkins user doesn't have permission to talk to the Docker daemon because it isn't in the docker group
+```bash
+sudo usermod -aG docker jenkins 
+sudo systemctl restart jenkins
+```
+
 #
 - <b id="Argo">Install and Configure ArgoCD (Master Machine)</b>
   - <b>Create argocd namespace</b>
